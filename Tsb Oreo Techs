@@ -1,0 +1,34 @@
+loadstring(game:HttpGet("https://raw.githubusercontent.com/letuankiet09812345-cmyk/Testkiba/refs/heads/main/Oreo%20Tech%20Script%20By%20YQANTG.txt"))()
+
+-- RAINBOW TEXT (Higher + Bigger + Custom Name)
+
+local RunService = game:GetService("RunService")
+local CoreGui = game:GetService("CoreGui")
+
+pcall(function()
+    CoreGui:FindFirstChild("QubyXRainbowText"):Destroy()
+end)
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "QubyXRainbowText"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = true
+gui.Parent = CoreGui
+
+local text = Instance.new("TextLabel")
+text.Size = UDim2.new(0, 400, 0, 55) -- bigger size
+text.Position = UDim2.new(0.5, 0, 0.22, 0) -- slightly higher
+text.AnchorPoint = Vector2.new(0.5, 0.5)
+text.BackgroundTransparency = 1
+text.Text = "Made By Quby X! OREO TECH REALEASED!!"
+text.Font = Enum.Font.GothamBold
+text.TextScaled = true
+text.TextStrokeTransparency = 1
+text.Parent = gui
+
+-- Rainbow animation
+local hue = 0
+RunService.RenderStepped:Connect(function()
+	hue = (hue + 0.01) % 1
+	text.TextColor3 = Color3.fromHSV(hue, 1, 1)
+end)
